@@ -53,6 +53,16 @@ class PlatformMcpToolSourceTest {
     }
 
     @Test
+    void shouldGiveEachToolItsTitleWhenToolsAreBuilt() {
+        List<McpServerFeatures.AsyncToolSpecification> tools = toolSource.view(context("alice")).tools();
+
+        assertThat(tools)
+            .filteredOn(tool -> "read_flow".equals(tool.tool().name()))
+            .singleElement()
+            .satisfies(tool -> assertThat(tool.tool().title()).isEqualTo("Read flow"));
+    }
+
+    @Test
     void shouldNotShareBuiltToolsWhenCallersReachDifferentTenants() {
         McpToolView alice = toolSource.view(context("alice"));
         McpToolView bob = toolSource.view(context("bob"));
